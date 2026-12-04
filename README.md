@@ -63,4 +63,17 @@ Le laboratoire repose sur **3 machines virtuelles** sous VirtualBox interconnect
   ```
 * **Résultat :** Dépôt du fichier test standard **EICAR** dans `C:\Wazuh-FIM-Lab`, analysé automatiquement via son empreinte `SHA256` et détecté par **65 moteurs antivirus** (alerte critique **niveau 12**, règle `87105`).
 
+![Détection FIM et VirusTotal](images/FIM4.png)
 
+
+## 💡 Ce que j'ai retenu
+
+* Les logs seuls ne suffisent pas : la corrélation des événements est essentielle pour transformer le bruit en alertes actionnables.
+* **Sysmon** apporte une visibilité indispensable sur l'enchaînement des processus et les lignes de commande.
+* Penser comme un attaquant (approche Purple Team) permet de valider concrètement l'efficacité des détections.
+
+---
+
+## 👤 Auteur
+
+**Yahya MOUNIB** — Étudiant en Master **Intelligence Artificielle et Cybersécurité**
