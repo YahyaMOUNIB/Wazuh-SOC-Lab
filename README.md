@@ -28,6 +28,15 @@ Le laboratoire repose sur **3 machines virtuelles** sous VirtualBox interconnect
   ```
 * **Détection Blue Team (Wazuh) :** Collecte des échecs d'authentification Windows (`Event ID 4625`) et corrélation automatique en une alerte critique de **niveau 10** (*Multiple Windows Logon Failures*, règle `60204`) mappée sur **T1110**.
 
+![Attaque Hydra](images/Attaque_Hydra.png)
+![Preuve Brute Force Wazuh](images/preuve_Brute_force.png)
 
+
+### 2️⃣ Persistance : Création de Compte Local (`MITRE ATT&CK : T1136.001`)
+* **Émulation offensive (Atomic Red Team) :** Exécution d'un test de création d'utilisateur local sur Windows 10 :
+  ```powershell
+  Invoke-AtomicTest T1136.001 -TestNumbers 4
+  ```
+* **Détection Blue Team (Sysmon + Wazuh) :** Reconstitution complète de l'arbre d'exécution des processus (`powershell.exe` ➡️ `cmd.exe` ➡️ `net.exe` ➡️ `net1.exe`) déclenchant une alerte critique de **niveau 12** (*net1.exe executed a user creation command*, règle `92040`).
 
 
