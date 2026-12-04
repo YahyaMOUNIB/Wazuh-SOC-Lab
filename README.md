@@ -16,4 +16,18 @@ Le laboratoire repose sur **3 machines virtuelles** sous VirtualBox interconnect
 * **Enrôlement & Gestion Centralisée :** Intégration de l'agent Windows 10 sur le serveur Wazuh et organisation par groupes (`Sysmon`, `windows-malware-monitoring`) via `agent.conf`.
 * **Visibilité Endpoint avec Sysmon :** Installation de Sysmon avec une configuration modulaire pour capturer la création de processus, les lignes de commande complètes et les connexions réseau, puis collecte du journal `Microsoft-Windows-Sysmon/Operational`.
 
+![Déploiement Agent Wazuh](images/1.png)
+![Intégration Sysmon dans Wazuh](images/Sysmon_Wazuh.png)
+
+
+## 🎯 Étape 2 : Scénarios d'Attaque & Détections SOC
+### 1️⃣ Force Brute RDP (`MITRE ATT&CK : T1110`)
+* **Simulation offensive (Kali Linux) :** Lancement d'une attaque par dictionnaire sur le port RDP (`3389`) du poste Windows 10 avec **Hydra** :
+  ```bash
+  hydra -l Yaya -P /usr/share/wordlists/rockyou.txt rdp://192.168.56.4
+  ```
+* **Détection Blue Team (Wazuh) :** Collecte des échecs d'authentification Windows (`Event ID 4625`) et corrélation automatique en une alerte critique de **niveau 10** (*Multiple Windows Logon Failures*, règle `60204`) mappée sur **T1110**.
+
+
+
 
