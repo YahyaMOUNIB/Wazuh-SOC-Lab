@@ -39,4 +39,28 @@ Le laboratoire repose sur **3 machines virtuelles** sous VirtualBox interconnect
   ```
 * **Détection Blue Team (Sysmon + Wazuh) :** Reconstitution complète de l'arbre d'exécution des processus (`powershell.exe` ➡️ `cmd.exe` ➡️ `net.exe` ➡️ `net1.exe`) déclenchant une alerte critique de **niveau 12** (*net1.exe executed a user creation command*, règle `92040`).
 
+![Détection Atomic Red Team](images/ART3.png)
+
+
+### 3️⃣ Surveillance d'Intégrité (FIM) & Threat Intelligence (`VirusTotal`)
+* **Configuration FIM temps réel (`agent.conf`) :**
+  ```xml
+  <agent_config os="Windows">
+    <syscheck>
+      <disabled>no</disabled>
+      <directories check_all="yes" realtime="yes" report_changes="yes">C:\Wazuh-FIM-Lab</directories>
+    </syscheck>
+  </agent_config>
+  ```
+* **Intégration API VirusTotal (`ossec.conf`) :**
+  ```xml
+  <integration>
+    <name>virustotal</name>
+    <api_key>VOTRE_CLE_API</api_key>
+    <group>syscheck</group>
+    <alert_format>json</alert_format>
+  </integration>
+  ```
+* **Résultat :** Dépôt du fichier test standard **EICAR** dans `C:\Wazuh-FIM-Lab`, analysé automatiquement via son empreinte `SHA256` et détecté par **65 moteurs antivirus** (alerte critique **niveau 12**, règle `87105`).
+
 
